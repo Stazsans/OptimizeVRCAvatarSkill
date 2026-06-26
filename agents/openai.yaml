@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize VRC Avatar"
+  short_description: "Diagnose and reduce a VRC avatar's performance rank, non-destructively"
+  default_prompt: "Use $OptimizeVRCAvatar to diagnose and reduce this VRC avatar's performance rank."

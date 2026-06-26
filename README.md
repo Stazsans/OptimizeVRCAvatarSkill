@@ -2,8 +2,6 @@
 
 一个用于 Codex 的 VRChat 模型性能优化 Skill。它帮助 Codex 测量 Avatar 的性能评级（Performance Rank），找出拖低评级的指标，并在你确认后用**非破坏的构建期工具**把评级从 Very Poor 降到 Good/Excellent。
 
-这是 `read-vrc-unity-project`（只读诊断）的**动作对应版**：读 skill 负责诊断，本 skill 负责执行优化。本 skill **自包含、可独立使用**——整个目录可以单独剪切到别处安装，不依赖读 skill 也能工作。
-
 ## 功能
 
 - 用 VRChat SDK 的 `AvatarPerformance.CalculatePerformanceStats` 测量 **PC 与 Android（Quest/移动端）** 双平台的真实性能指标。
@@ -23,25 +21,9 @@
 4. **应用非破坏优化**：通过批处理给 Avatar 挂构建期组件（先 `AAO Trace And Optimize`，再针对性补充）。
 5. **复测迭代**：bake 预览克隆体后**对构建结果**复算指标——源场景挂了组件不等于最终评级。循环到达标或收益递减。
 
-## 安装
+## 可选搭配
 
-把本 `OptimizeVRCAvatar/` 目录**整体**拷贝到 Codex 的全局 Skills 目录，使目录中**直接**包含 `SKILL.md`：
-
-```text
-%USERPROFILE%\.codex\skills\OptimizeVRCAvatar
-```
-
-PowerShell 示例（从本仓库剪切/复制出去）：
-
-```powershell
-Copy-Item -Recurse -Force `
-  ".\OptimizeVRCAvatar" `
-  "$env:USERPROFILE\.codex\skills\OptimizeVRCAvatar"
-```
-
-安装完成后新开 Codex 会话。确保 `%USERPROFILE%\.codex\skills\OptimizeVRCAvatar\SKILL.md` 存在，**不要多嵌套一层目录**。
-
-> 可选：同时安装 `read-vrc-unity-project` 可获得更强的诊断能力，但本 skill 不依赖它也能独立运行。
+可安装 [VRChatEditorSkill](https://github.com/XiaoboooOvO/VRChatEditorSkill) 获取更强的诊断能力。
 
 ## 使用
 
